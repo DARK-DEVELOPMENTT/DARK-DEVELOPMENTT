@@ -29,7 +29,9 @@ section>svg,.links svg{display:block;width:100%;height:auto}
 #hint{position:fixed;z-index:5;pointer-events:none;background:#180e14;color:white;border:1px solid var(--red);padding:7px 12px;border-radius:5px;font-size:14px;max-width:calc(100vw - 24px);box-shadow:0 9px 20px #0008}
 #hint:empty{display:none}
 #hero{touch-action:pan-y}
-@media(pointer:coarse){.week{transform:none!important}}
+.week{transform:none!important}
+.controls{display:flex;gap:6px}
+@media(max-width:440px){nav button{font-size:11px;padding:6px}.controls{gap:3px}}
 #hero .portrait,#hero .pixel,#hero .off,.tool,.project,.entry,.stat,[data-day]{cursor:crosshair;transition:filter .2s,scale .24s,translate .24s;transform-origin:center;transform-box:fill-box}
 #hero .portrait.hot{filter:brightness(1.34);scale:1.045}
 #hero rect.spark{animation:none;fill:#ffd5dc;transform:scale(.74);transition:fill .1s}
@@ -52,7 +54,7 @@ html.gentle .meter{animation-name:fadeMeter}
 </head>
 <body>
 <main>
-<nav><a href="https://github.com/DARK-DEVELOPMENTT">DARK-DEVELOPMENTT ↗</a><button id="motion" type="button">Ⅱ Pause motion</button></nav>
+<nav><a href="https://github.com/DARK-DEVELOPMENTT">DARK-DEVELOPMENTT ↗</a><div class="controls"><button id="full" type="button" hidden>Full motion</button><button id="motion" type="button">Ⅱ Pause</button></div></nav>
 <section id="hero" aria-label="MR. DARK">{{dark}}</section>
 <section class="wide" aria-label="About and tools">{{about}}</section>
 <section class="narrow" aria-label="About and tools">{{about-small}}</section>
@@ -74,13 +76,18 @@ html.gentle .meter{animation-name:fadeMeter}
 const root=document.documentElement, motion=document.getElementById('motion'), hint=document.getElementById('hint')
 function pause(value){
  root.classList.toggle('paused',value)
- motion.textContent=value?'▶ Play motion':'Ⅱ Pause motion'
+ motion.textContent=value?'▶ Play':'Ⅱ Pause'
 }
-root.classList.toggle('gentle',matchMedia('(prefers-reduced-motion: reduce)').matches)
-motion.onclick=()=>{
- if(root.classList.contains('paused'))root.classList.remove('gentle')
- pause(!root.classList.contains('paused'))
+const full=document.getElementById('full')
+const gentle=matchMedia('(prefers-reduced-motion: reduce)').matches
+root.classList.toggle('gentle',gentle)
+full.hidden=!gentle
+full.onclick=()=>{
+ const reduced=root.classList.toggle('gentle')
+ full.textContent=reduced?'Full motion':'Less motion'
+ pause(false)
 }
+motion.onclick=()=>pause(!root.classList.contains('paused'))
 const selector='.entry,.project,.tool,.stat,[data-day],.portrait'
 let active,timer
 function clear(){
