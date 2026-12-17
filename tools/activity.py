@@ -3,6 +3,7 @@ from datetime import date, timedelta
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from pathlib import Path
+from time import time_ns
 import json
 from math import log1p
 import subprocess
@@ -12,7 +13,7 @@ ASSETS = Path(__file__).resolve().parents[1] / "assets"
 
 
 def get(url):
-    request = Request("https://" + url, headers={"User-Agent": USER + "-profile"})
+    request = Request("https://" + url, headers={"User-Agent": USER + "-profile", "Cache-Control": "no-cache"})
     with urlopen(request, timeout=30) as response:
         return response.read().decode()
 
@@ -39,9 +40,9 @@ class Calendar(HTMLParser):
             self.target = None
 
 
-def fetch():
+def read_calendar():
     parsed = Calendar()
-    parsed.feed(get("github.com/users/" + USER + "/contributions"))
+    parsed.feed(get(f"github.com/users/{USER}/contributions?refresh={time_ns()}"))
     if not 365 <= len(parsed.cells) <= 371 or parsed.cells.keys() != parsed.counts.keys():
         raise ValueError("Incomplete GitHub contribution calendar")
     days = sorted((d, level, parsed.counts[k]) for k, (d, level) in parsed.cells.items())
@@ -49,6 +50,18 @@ def fetch():
         raise ValueError("Gap in GitHub contribution calendar")
     if any(not 0 <= level <= 4 or n < 0 or bool(level) != bool(n) for _, level, n in days):
         raise ValueError("Calendar intensity does not match contribution counts")
+    return days
+
+
+def fetch():
+    # A stale response after a visibility change may omit all anonymous activity.
+    # Require agreement before replacing both published calendars.
+    days = read_calendar()
+    check = read_calendar()
+    if days != check:
+        days = read_calendar()
+        if days != check:
+            raise ValueError("Inconsistent GitHub calendars, leaving published panels unchanged")
     account = json.loads(subprocess.check_output(["gh", "api", "users/" + USER]))
     return days, account
 
