@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MR. DARK · Game systems developer</title>
+<meta name="description" content="DARK builds game systems in Unreal Engine and FiveM. Explore the tools, projects and GitHub activity.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#050508;color:#f5f4f6;font:15px/1.5 Consolas,"Liberation Mono",monospace;--red:#ff475b}
+body{margin:0;background:radial-gradient(ellipse at 50% 3%,#280a1044,transparent 40%)}
+main{max-width:972px;margin:auto;padding:0 16px 32px}
+nav,.links{display:flex;justify-content:space-between;align-items:center;gap:10px}
+nav{position:sticky;top:0;z-index:3;margin-bottom:12px;padding:15px 0;background:#050508f7;border-bottom:1px solid #2d2026}
+nav a{display:flex;align-items:center;gap:10px;font-weight:bold;letter-spacing:1px}
+nav a:before{content:"";display:block;width:11px;height:11px;background:var(--red);box-shadow:0 0 12px #e32044}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}
+button{border:1px solid #523039;background:#1b0e15;color:#ffa4ad;padding:6px 14px;border-radius:5px}
+button:hover,a:hover{color:#ff616f}
+section{border-bottom:1px solid #2a1d24;overflow:hidden;position:relative;background:#08090c}
+section>svg,.links svg{display:block;width:100%;height:auto}
+.links{padding:22px 0 12px}
+.links a{flex:1;transition:transform .25s}
+.links a:hover{transform:translateY(-5px)}
+.contact{text-align:center;color:#ada7af;margin:0 0 20px}
+.contact button{border:0;background:none;padding:5px}
+.narrow{display:none}
+@media(max-width:650px){.wide{display:none}.narrow{display:block}main{padding:0 5px 14px}nav{padding:10px 6px;margin-bottom:0;font-size:12px}nav a{letter-spacing:0}button{padding:6px 8px}.links{gap:5px}.contact{font-size:13px}}
+#hint{position:fixed;z-index:5;pointer-events:none;background:#180e14;color:white;border:1px solid var(--red);padding:7px 12px;border-radius:5px;font-size:14px;max-width:calc(100vw - 24px);box-shadow:0 9px 20px #0008}
+#hint:empty{display:none}
+#hero{touch-action:pan-y}
+@media(pointer:coarse){.week{transform:none!important}}
+#hero .portrait,#hero .pixel,#hero .off,.tool,.project,.entry,.stat,[data-day]{cursor:crosshair;transition:filter .2s,scale .24s,translate .24s;transform-origin:center;transform-box:fill-box}
+#hero .portrait.hot{filter:brightness(1.34);scale:1.045}
+#hero rect.spark{animation:none;fill:#ffd5dc;transform:scale(.74);transition:fill .1s}
+.tool.hot,.entry.hot,.stat.hot,.project.hot,.week:has(.hot),.week .hot{animation:none!important;opacity:1;filter:brightness(1.28)}
+.tool.hot{scale:1.14;translate:0 -4px}
+.entry.hot{translate:11px 0}
+.project.hot{translate:0 -6px;cursor:pointer}
+.project.hot .panel,.links a:hover .edge{animation:none;stroke:#ff4158;stroke-width:2;fill:#2c1019}
+.hot .halo{animation:none!important;opacity:.45}
+.hot .meter{animation:none!important;filter:brightness(1.4)}
+.week rect.hot{fill:#ff7080;stroke:white;scale:1.2}
+.project:focus-visible,.tool:focus-visible{outline:2px solid var(--red)}
+html.paused *{animation:none!important;transition:none!important}
+html.gentle :is(.project,.entry,.tool,.pixel,.off,.arrow,.bracket,.marker,.week){transform:none!important}
+html.gentle .trace{display:none}
+html.gentle .tile{animation-name:soft}
+html.gentle .tool{animation-name:softtool}
+html.gentle .meter{animation-name:fadeMeter}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="https://github.com/DARK-DEVELOPMENTT">DARK-DEVELOPMENTT ↗</a><button id="motion" type="button">Ⅱ Pause motion</button></nav>
+<section id="hero" aria-label="MR. DARK">{{dark}}</section>
+<section class="wide" aria-label="About and tools">{{about}}</section>
+<section class="narrow" aria-label="About and tools">{{about-small}}</section>
+<section class="wide" aria-label="Activity">{{activity}}</section>
+<section class="narrow" aria-label="Activity">{{activity-small}}</section>
+<section class="wide" aria-label="Projects">{{projects}}</section>
+<section class="narrow" aria-label="Projects">{{projects-small}}</section>
+<div class="links">
+<a href="https://github.com/DARK-DEVELOPMENTT/DARK-Showcase" aria-label="Open showcase">{{link-0}}</a>
+<a href="https://instagram.com/_enan_ahmed__" aria-label="Instagram">{{link-1}}</a>
+<a href="mailto:enanahmed5295@gmail.com" aria-label="Email DARK">{{link-2}}</a>
+</div>
+<p class="contact">Discord <button type="button" id="copy" title="Copy Discord handle">_enan_ahmed_ ⧉</button></p>
+<section class="wide" aria-label="End of profile">{{footer}}</section>
+<section class="narrow" aria-label="End of profile">{{footer-small}}</section>
+</main>
+<div id="hint" role="status"></div>
+<script>
+const root=document.documentElement, motion=document.getElementById('motion'), hint=document.getElementById('hint')
+function pause(value){
+ root.classList.toggle('paused',value)
+ motion.textContent=value?'▶ Play motion':'Ⅱ Pause motion'
+}
+root.classList.toggle('gentle',matchMedia('(prefers-reduced-motion: reduce)').matches)
+motion.onclick=()=>{
+ if(root.classList.contains('paused'))root.classList.remove('gentle')
+ pause(!root.classList.contains('paused'))
+}
+const selector='.entry,.project,.tool,.stat,[data-day],.portrait'
+let active,timer
+function clear(){
+ clearTimeout(timer)
+ active?.classList.remove('hot')
+ active=null;hint.textContent=''
+}
+function light(el,x,y){
+ if(el!==active){clear();active=el;el.classList.add('hot')}
+ let t=Array.from(el.querySelectorAll('text'),n=>n.textContent)
+ if(el.dataset.day)hint.textContent=el.dataset.day+' · '+el.dataset.count+' contribution'+(el.dataset.count==='1'?'':'s')
+ else if(el.matches('.project'))hint.textContent='Explore DARK-Showcase ↗'
+ else if(el.matches('.stat'))hint.textContent=t.join(' ')
+ else if(el.matches('.tool'))hint.textContent=t[0]
+ hint.style.left=Math.max(8,Math.min(innerWidth-hint.offsetWidth-10,x+14))+'px'
+ hint.style.top=Math.max(10,y-hint.offsetHeight-18)+'px'
+}
+document.querySelectorAll(selector).forEach(el=>{
+ el.addEventListener('pointerenter',e=>light(el,e.clientX,e.clientY))
+ el.addEventListener('pointermove',e=>light(el,e.clientX,e.clientY))
+ el.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&active===el)clear()})
+ el.addEventListener('pointerdown',e=>{light(el,e.clientX,e.clientY);clearTimeout(timer);timer=setTimeout(clear,1600)})
+ if(el.matches('.project,.tool')){
+  el.setAttribute('tabindex','0')
+  el.setAttribute('aria-label',el.querySelector('text').textContent)
+  el.onfocus=()=>{let b=el.getBoundingClientRect();light(el,b.x,b.y)}
+  el.onblur=clear
+ }
+ if(el.matches('.project')){
+  el.setAttribute('role','link')
+  el.onclick=()=>location.href='https://github.com/DARK-DEVELOPMENTT/DARK-Showcase'
+  el.onkeydown=e=>{if(e.key==='Enter')el.click?el.click():el.onclick()}
+ }
+})
+window.addEventListener('scroll',clear,{passive:true})
+document.querySelectorAll('#hero .pixel,#hero .off').forEach(el=>{
+ el.addEventListener('pointerenter',()=>{el.classList.add('spark');setTimeout(()=>el.classList.remove('spark'),410)})
+})
+const copy=document.getElementById('copy')
+copy.onclick=async()=>{
+ try{await navigator.clipboard.writeText('_enan_ahmed_');copy.textContent='Copied ✓'}
+ catch{copy.textContent='_enan_ahmed_'}
+ setTimeout(()=>copy.textContent='_enan_ahmed_ ⧉',1800)
+}
+</script>
+</body>
+</html>

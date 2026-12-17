@@ -54,7 +54,18 @@ def render(days, account, small):
     red, muted, white = "#ff3549", "#a3a5af", "#f4f3f6"
     nodes = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="ui-monospace, Consolas, Liberation Mono, monospace">',
              '<title>GitHub activity and contribution streaks</title>',
-             '<style>.meter{animation:grow .8s ease-out both;transform-box:fill-box;transform-origin:bottom}@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}@media(prefers-reduced-motion:reduce){.meter{animation:none}}</style>']
+             """<style>
+    .meter{animation:grow 3.9s var(--delay) ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+    @keyframes grow{0%,100%{transform:scaleY(.06)}23%,79%{transform:scaleY(1)}}
+    .stat text{animation:count 3.9s var(--delay) ease-in-out infinite}
+    @keyframes count{0%,100%{opacity:.55}19%{fill:#ff6775;opacity:1}40%,82%{opacity:1}}
+    .week{animation:week 5.6s var(--delay) ease-out infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes week{0%,100%{opacity:.22;transform:scaleY(.65)}8%,80%{opacity:1;transform:scaleY(1)}}
+    .week rect{animation:scan 5.6s var(--delay) ease-in-out infinite;stroke:transparent}
+    @keyframes scan{0%,17%,100%{stroke:transparent}6%,10%{stroke:#ff4e64;stroke-width:1.5}}
+    @media(prefers-reduced-motion:reduce){.week{transform:none!important}.meter{animation-name:fadeMeter}}
+    @keyframes fadeMeter{0%,100%{opacity:.22}24%,78%{opacity:1}}
+    </style>"""]
 
     def rect(x, y, width, height, fill, r=0):
         nodes.append(f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="{height:g}" rx="{r}" fill="{fill}"/>')
@@ -80,6 +91,7 @@ def render(days, account, small):
     col = (w-48)/5
     max_n = max(1, *(n for n, label in stats))
     for i, (n, label) in enumerate(stats):
+        nodes.append(f'<g class="stat" style="--delay:{i*.17:.2f}s">')
         x = 24 + col*(i+.5)
         bars = max(1, round(10*n/max_n)) if n else 0
         bw = min(col*.66, 95)
@@ -91,6 +103,7 @@ def render(days, account, small):
         nodes.append('</g>')
         text(x, 93, str(n), 25, white, 700, "middle")
         text(x, 224, label, 15 if small else 19, muted, 600, "middle")
+        nodes.append('</g>')
     rect(30, 253, w-60, 1, "#28262d")
     last = days[-1][0]
     first = days[0][0]-timedelta(days=(days[0][0].weekday()+1)%7)
@@ -110,7 +123,11 @@ def render(days, account, small):
         if row == 0 and (d.day <= 7 or (week == 0 and d.day <= 14)) and week-prev_label >= 3:
             text(min(x, w-40), y-11, d.strftime("%b"), 15, muted)
             prev_label = week
-        rect(x, y+row*step, step-3, step-3, levels[level], 2)
+        if row == 0 or d == days[0][0]:
+            nodes.append(f'<g class="week" style="--delay:{week*.066:.3f}s">')
+        nodes.append(f'<rect x="{x}" y="{y+row*step}" width="{step-3}" height="{step-3}" rx="2" fill="{levels[level]}" data-day="{d}" data-count="{n}"/>')
+        if row == 6 or d == last:
+            nodes.append('</g>')
     foot = h-26
     text(30, foot, last.strftime("Through %d %b %Y"), 16, muted)
     text(w-30, foot, f"Best streak  {best} " + ("day" if best == 1 else "days"), 17, white, 600, "end")

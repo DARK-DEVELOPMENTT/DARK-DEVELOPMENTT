@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="280" height="70" viewBox="0 0 280 70" font-family="ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" role="img">
+<title>Email</title>
+<style>.arrow{animation:jump 4.2s 2.8s infinite}.edge{animation:edge 4.2s 2.8s infinite}@keyframes jump{15%{transform:translate(7px,-6px);fill:white}}@keyframes edge{15%{fill:#301016;stroke:#fa3349}}
+.marker{animation:mark 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mark{50%{transform:rotate(90deg) scale(.7);fill:#ff8994}}
+@media(prefers-reduced-motion:reduce){.project,.entry,.tool,.pixel,.off,.arrow,.bracket,.marker{transform:none!important}.trace{display:none}.tile{animation-name:soft}.tool{animation-name:softtool}.cursor{animation:caret 5.8s steps(22) infinite}}
+@keyframes soft{0%,22%,100%{opacity:0}9%{opacity:.45;fill:var(--t)}}
+@keyframes softtool{0%,100%{opacity:.25}17%,80%{opacity:1}}
+</style>
+<rect x="0" y="0" width="280" height="70" fill="#08090c" />
+<rect x="2" y="2" width="276" height="66" fill="#100e12" stroke="#36242b" rx="7" class="edge"/><text x="33" y="44" fill="#f4f3f6" font-weight="700" font-size="25" text-anchor="start" >Email</text><text x="244" y="45" fill="#ff5262" font-weight="700" font-size="30" text-anchor="end" class="arrow">↗</text>
+</svg>

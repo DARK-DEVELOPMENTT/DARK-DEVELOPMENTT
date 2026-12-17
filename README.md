@@ -1,4 +1,6 @@
-<img width="100%" src="./assets/dark.svg" alt="MR. DARK — Game systems developer in Dhaka, Bangladesh. Unreal Engine 5 and FiveM.">
+<a href="https://dark-developmentt.github.io/DARK-DEVELOPMENTT/"><img width="100%" src="./assets/dark.svg" alt="MR. DARK — Game systems developer in Dhaka, Bangladesh. Unreal Engine 5 and FiveM."></a>
+
+<p align="center"><a href="https://dark-developmentt.github.io/DARK-DEVELOPMENTT/"><strong>▶ Open interactive profile</strong></a> &nbsp; <code>hover / tap</code></p>
 
 <picture>
   <source media="(max-width: 650px)" srcset="./assets/about-small.svg">
@@ -18,9 +20,9 @@
 </a>
 
 <p align="center">
-  <a href="https://github.com/DARK-DEVELOPMENTT/DARK-Showcase"><strong>View showcase ↗</strong></a> &nbsp; · &nbsp;
-  <a href="https://instagram.com/_enan_ahmed__">Instagram</a> &nbsp; · &nbsp;
-  <a href="mailto:enanahmed5295@gmail.com">Email</a>
+  <a href="https://github.com/DARK-DEVELOPMENTT/DARK-Showcase"><img src="./assets/link-0.svg" width="31%" alt="View showcase"></a>
+  <a href="https://instagram.com/_enan_ahmed__"><img src="./assets/link-1.svg" width="31%" alt="Instagram"></a>
+  <a href="mailto:enanahmed5295@gmail.com"><img src="./assets/link-2.svg" width="31%" alt="Email"></a>
 </p>
 <p align="center">Discord &nbsp; <code>_enan_ahmed_</code></p>
 
