@@ -1,9 +1,10 @@
-"""Regenerate the two profile activity panels using only public GitHub data."""
+"""Read the same daily totals GitHub shows to a signed-out profile visitor."""
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from pathlib import Path
 import json
+from math import log1p
 import subprocess
 
 USER = "DARK-DEVELOPMENTT"
@@ -41,9 +42,13 @@ class Calendar(HTMLParser):
 def fetch():
     parsed = Calendar()
     parsed.feed(get("github.com/users/" + USER + "/contributions"))
-    assert len(parsed.cells) >= 360 and parsed.cells.keys() == parsed.counts.keys(), "Incomplete calendar"
+    if not 365 <= len(parsed.cells) <= 371 or parsed.cells.keys() != parsed.counts.keys():
+        raise ValueError("Incomplete GitHub contribution calendar")
     days = sorted((d, level, parsed.counts[k]) for k, (d, level) in parsed.cells.items())
-    assert (days[-1][0] - days[0][0]).days + 1 == len(days)
+    if (days[-1][0] - days[0][0]).days + 1 != len(days):
+        raise ValueError("Gap in GitHub contribution calendar")
+    if any(not 0 <= level <= 4 or n < 0 or bool(level) != bool(n) for _, level, n in days):
+        raise ValueError("Calendar intensity does not match contribution counts")
     account = json.loads(subprocess.check_output(["gh", "api", "users/" + USER]))
     return days, account
 
@@ -60,7 +65,7 @@ def render(days, account, small):
     .stat text{animation:count 3.9s var(--delay) ease-in-out infinite}
     @keyframes count{0%,100%{opacity:.55}19%{fill:#ff6775;opacity:1}40%,82%{opacity:1}}
     .week{animation:week 5.6s var(--delay) ease-out infinite;transform-box:fill-box;transform-origin:center}
-    @keyframes week{0%,100%{opacity:.22;transform:scaleY(.65)}8%,80%{opacity:1;transform:scaleY(1)}}
+    @keyframes week{0%,100%{opacity:.76;transform:scaleY(.92)}8%,80%{opacity:1;transform:scaleY(1)}}
     .week rect{animation:scan 5.6s var(--delay) ease-in-out infinite;stroke:transparent}
     @keyframes scan{0%,17%,100%{stroke:transparent}6%,10%{stroke:#ff4e64;stroke-width:1.5}}
     @media(prefers-reduced-motion:reduce){.week{transform:none!important}.meter{animation-name:fadeMeter}}
@@ -80,20 +85,20 @@ def render(days, account, small):
         text(w-32, y, "/ 0"+str(index), 16, "#85818c", 400, "end")
 
     rect(0, 0, w, h, "#08090c")
-    heading(47, "stats", "public activity", 3)
+    heading(47, "stats", "GitHub activity · log scale", 3)
     count = sum(n for d, level, n in days)
     best = current = active = 0
     for d, level, n in days:
         active += bool(n)
         current = current + 1 if n else 0
         best = max(best, current)
-    stats = [(count, "contribs"), (active, "active days"), (max(n for d, level, n in days), "peak/day"), (account["public_repos"], "repos"), (account["followers"], "followers")]
+    stats = [(count, "contribs"), (active, "active days"), (max(n for d, level, n in days), "peak/day"), (account["public_repos"], "public repos"), (account["followers"], "followers")]
     col = (w-48)/5
     max_n = max(1, *(n for n, label in stats))
     for i, (n, label) in enumerate(stats):
         nodes.append(f'<g class="stat" style="--delay:{i*.17:.2f}s">')
         x = 24 + col*(i+.5)
-        bars = max(1, round(10*n/max_n)) if n else 0
+        bars = max(1, round(10*log1p(n)/log1p(max_n))) if n else 0
         bw = min(col*.66, 95)
         for j in range(10):
             rect(x-bw/2, 187-j*9, bw, 6, "#1e141b", 1)
@@ -101,14 +106,14 @@ def render(days, account, small):
         for j in range(bars):
             rect(x-bw/2, 187-j*9, bw, 6, ["#9f1328","#b1132a","#ca1e32","#db223a",red,"#ff495c"][min(5,j)], 1)
         nodes.append('</g>')
-        text(x, 93, str(n), 25, white, 700, "middle")
-        text(x, 224, label, 15 if small else 19, muted, 600, "middle")
+        text(x, 93, f"{n:,}", 25, white, 700, "middle")
+        text(x, 224, label, 13 if small else 19, muted, 600, "middle")
         nodes.append('</g>')
     rect(30, 253, w-60, 1, "#28262d")
     last = days[-1][0]
     first = days[0][0]-timedelta(days=(days[0][0].weekday()+1)%7)
     heading(300, "streak", "last 12 months", 4)
-    levels = ["#23171e","#9c2035","#c72439","#ed253e","#ff4d5c"]
+    levels = ["#23171e","#b81e34","#e43147","#ff5667","#ff96a2"]
     step = 17 if small else 16
     per_row = 27 if small else 54
     x0 = 69 if small else 74
@@ -129,8 +134,9 @@ def render(days, account, small):
         if row == 6 or d == last:
             nodes.append('</g>')
     foot = h-26
-    text(30, foot, last.strftime("Through %d %b %Y"), 16, muted)
-    text(w-30, foot, f"Best streak  {best} " + ("day" if best == 1 else "days"), 17, white, 600, "end")
+    text(30, foot, last.strftime("%d %b %Y"), 16, muted)
+    text(w/2, foot, f"{active} active days", 17, white, 600, "middle")
+    text(w-30, foot, f"Best streak  {best} " + ("day" if best == 1 else "days"), 16 if small else 17, white, 600, "end")
     nodes.append("</svg>")
     return "\n".join(nodes)+"\n"
 
@@ -140,4 +146,4 @@ if __name__ == "__main__":
     for small in (False, True):
         dest = ASSETS / ("activity-small.svg" if small else "activity.svg")
         dest.write_text(render(days, account, small), encoding="utf-8", newline="\n")
-    print(days[-1][0], sum(day[2] for day in days), "public contributions")
+    print(days[-1][0], sum(day[2] for day in days), "profile contributions")

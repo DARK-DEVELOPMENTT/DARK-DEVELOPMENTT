@@ -9,7 +9,7 @@
 
 <picture>
   <source media="(max-width: 650px)" srcset="./assets/activity-small.svg">
-  <img width="100%" src="./assets/activity.svg" alt="Public GitHub contributions over the last year, activity by day, repositories, followers and longest streak.">
+  <img width="100%" src="./assets/activity.svg" alt="GitHub contributions including anonymized private activity, active days, public repositories, followers and longest streak.">
 </picture>
 
 <a href="https://github.com/DARK-DEVELOPMENTT/DARK-Showcase">
