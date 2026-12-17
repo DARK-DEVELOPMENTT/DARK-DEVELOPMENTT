@@ -28,7 +28,7 @@
 <rect x="67.7" y="115" width="95" height="6" rx="1" fill="#ff495c"/>
 <rect x="67.7" y="106" width="95" height="6" rx="1" fill="#ff495c"/>
 </g>
-<text x="115.2" y="93" font-size="25" font-weight="700" text-anchor="middle" fill="#f4f3f6">18</text>
+<text x="115.2" y="93" font-size="25" font-weight="700" text-anchor="middle" fill="#f4f3f6">19</text>
 <text x="115.2" y="224" font-size="19" font-weight="600" text-anchor="middle" fill="#a3a5af">contribs</text>
 <rect x="250.1" y="187" width="95" height="6" rx="1" fill="#1e141b"/>
 <rect x="250.1" y="178" width="95" height="6" rx="1" fill="#1e141b"/>
@@ -44,7 +44,7 @@
 <rect x="250.1" y="187" width="95" height="6" rx="1" fill="#9f1328"/>
 <rect x="250.1" y="178" width="95" height="6" rx="1" fill="#b1132a"/>
 </g>
-<text x="297.6" y="93" font-size="25" font-weight="700" text-anchor="middle" fill="#f4f3f6">3</text>
+<text x="297.6" y="93" font-size="25" font-weight="700" text-anchor="middle" fill="#f4f3f6">4</text>
 <text x="297.6" y="224" font-size="19" font-weight="600" text-anchor="middle" fill="#a3a5af">active days</text>
 <rect x="432.5" y="187" width="95" height="6" rx="1" fill="#1e141b"/>
 <rect x="432.5" y="178" width="95" height="6" rx="1" fill="#1e141b"/>
@@ -64,7 +64,6 @@
 <rect x="432.5" y="151" width="95" height="6" rx="1" fill="#ff3549"/>
 <rect x="432.5" y="142" width="95" height="6" rx="1" fill="#ff495c"/>
 <rect x="432.5" y="133" width="95" height="6" rx="1" fill="#ff495c"/>
-<rect x="432.5" y="124" width="95" height="6" rx="1" fill="#ff495c"/>
 </g>
 <text x="480" y="93" font-size="25" font-weight="700" text-anchor="middle" fill="#f4f3f6">14</text>
 <text x="480" y="224" font-size="19" font-weight="600" text-anchor="middle" fill="#a3a5af">peak/day</text>
@@ -490,7 +489,7 @@
 <rect x="906" y="371" width="13" height="13" rx="2" fill="#23171e"/>
 <rect x="906" y="387" width="13" height="13" rx="2" fill="#23171e"/>
 <rect x="906" y="403" width="13" height="13" rx="2" fill="#23171e"/>
-<rect x="906" y="419" width="13" height="13" rx="2" fill="#23171e"/>
+<rect x="906" y="419" width="13" height="13" rx="2" fill="#9c2035"/>
 <text x="30" y="509" font-size="16" font-weight="400" text-anchor="start" fill="#a3a5af">Through 17 Dec 2026</text>
 <text x="930" y="509" font-size="17" font-weight="600" text-anchor="end" fill="#f4f3f6">Best streak  2 days</text>
 </svg>
