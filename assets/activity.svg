@@ -40,7 +40,7 @@
 <rect x="67.7" y="115" width="95" height="6" rx="1" fill="#ff495c"/>
 <rect x="67.7" y="106" width="95" height="6" rx="1" fill="#ff495c"/>
 </g>
-<text x="115.2" y="93" font-size="25" font-weight="700" text-anchor="middle" fill="#f4f3f6">2,301</text>
+<text x="115.2" y="93" font-size="25" font-weight="700" text-anchor="middle" fill="#f4f3f6">2,302</text>
 <text x="115.2" y="224" font-size="19" font-weight="600" text-anchor="middle" fill="#a3a5af">contribs</text>
 </g>
 <g class="stat" style="--delay:0.17s">
@@ -617,7 +617,7 @@
 <rect x="906" y="371" width="13" height="13" rx="2" fill="#b81e34" data-day="2026-12-14" data-count="5"/>
 <rect x="906" y="387" width="13" height="13" rx="2" fill="#e43147" data-day="2026-12-15" data-count="11"/>
 <rect x="906" y="403" width="13" height="13" rx="2" fill="#b81e34" data-day="2026-12-16" data-count="6"/>
-<rect x="906" y="419" width="13" height="13" rx="2" fill="#b81e34" data-day="2026-12-17" data-count="6"/>
+<rect x="906" y="419" width="13" height="13" rx="2" fill="#b81e34" data-day="2026-12-17" data-count="7"/>
 </g>
 <text x="30" y="509" font-size="16" font-weight="400" text-anchor="start" fill="#a3a5af">17 Dec 2026</text>
 <text x="480" y="509" font-size="17" font-weight="600" text-anchor="middle" fill="#f4f3f6">305 active days</text>
