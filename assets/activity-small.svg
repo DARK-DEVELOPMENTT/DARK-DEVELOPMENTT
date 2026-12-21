@@ -40,7 +40,7 @@
 <rect x="41.408" y="115" width="67.584" height="6" rx="1" fill="#ff495c"/>
 <rect x="41.408" y="106" width="67.584" height="6" rx="1" fill="#ff495c"/>
 </g>
-<text x="75.2" y="93" font-size="25" font-weight="700" text-anchor="middle" fill="#f4f3f6">2,317</text>
+<text x="75.2" y="93" font-size="25" font-weight="700" text-anchor="middle" fill="#f4f3f6">2,320</text>
 <text x="75.2" y="224" font-size="13" font-weight="600" text-anchor="middle" fill="#a3a5af">contribs</text>
 </g>
 <g class="stat" style="--delay:0.17s">
@@ -63,7 +63,7 @@
 <rect x="143.808" y="142" width="67.584" height="6" rx="1" fill="#ff495c"/>
 <rect x="143.808" y="133" width="67.584" height="6" rx="1" fill="#ff495c"/>
 </g>
-<text x="177.6" y="93" font-size="25" font-weight="700" text-anchor="middle" fill="#f4f3f6">308</text>
+<text x="177.6" y="93" font-size="25" font-weight="700" text-anchor="middle" fill="#f4f3f6">309</text>
 <text x="177.6" y="224" font-size="13" font-weight="600" text-anchor="middle" fill="#a3a5af">active days</text>
 </g>
 <g class="stat" style="--delay:0.34s">
@@ -615,9 +615,10 @@
 <rect x="477" y="617" width="14" height="14" rx="2" fill="#e43147" data-day="2026-12-19" data-count="9"/>
 </g>
 <g class="week" style="--delay:3.432s">
-<rect x="494" y="515" width="14" height="14" rx="2" fill="#b81e34" data-day="2026-12-20" data-count="3"/>
+<rect x="494" y="515" width="14" height="14" rx="2" fill="#b81e34" data-day="2026-12-20" data-count="4"/>
+<rect x="494" y="532" width="14" height="14" rx="2" fill="#b81e34" data-day="2026-12-21" data-count="2"/>
 </g>
-<text x="30" y="674" font-size="16" font-weight="400" text-anchor="start" fill="#a3a5af">20 Dec 2026</text>
-<text x="280" y="674" font-size="17" font-weight="600" text-anchor="middle" fill="#f4f3f6">308 active days</text>
+<text x="30" y="674" font-size="16" font-weight="400" text-anchor="start" fill="#a3a5af">21 Dec 2026</text>
+<text x="280" y="674" font-size="17" font-weight="600" text-anchor="middle" fill="#f4f3f6">309 active days</text>
 <text x="530" y="674" font-size="16" font-weight="600" text-anchor="end" fill="#f4f3f6">Best streak  74 days</text>
 </svg>
