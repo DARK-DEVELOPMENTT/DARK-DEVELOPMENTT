@@ -617,8 +617,9 @@
 <g class="week" style="--delay:3.432s">
 <rect x="494" y="515" width="14" height="14" rx="2" fill="#b81e34" data-day="2026-12-20" data-count="4"/>
 <rect x="494" y="532" width="14" height="14" rx="2" fill="#b81e34" data-day="2026-12-21" data-count="2"/>
+<rect x="494" y="549" width="14" height="14" rx="2" fill="#23171e" data-day="2026-12-22" data-count="0"/>
 </g>
-<text x="30" y="674" font-size="16" font-weight="400" text-anchor="start" fill="#a3a5af">21 Dec 2026</text>
+<text x="30" y="674" font-size="16" font-weight="400" text-anchor="start" fill="#a3a5af">22 Dec 2026</text>
 <text x="280" y="674" font-size="17" font-weight="600" text-anchor="middle" fill="#f4f3f6">309 active days</text>
 <text x="530" y="674" font-size="16" font-weight="600" text-anchor="end" fill="#f4f3f6">Best streak  74 days</text>
 </svg>
